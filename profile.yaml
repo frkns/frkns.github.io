@@ -1,0 +1,241 @@
+# Kenny Chau's full resume in machine-readable form. Last updated 2026-12-12.
+name: Kenny Chau
+contacts:
+  email: kchaual@gmail.com
+  linkedin: https://linkedin.com/in/kenny-chau-13a3a6333
+  github: https://github.com/frkns
+  website: https://frkns.github.io
+education:
+  - school: University of Calgary
+    degree: B.Sc.
+    field: Data Science
+    concentration: Mathematics
+    expected_graduation: 2028-05
+experience:
+  - title: Coding Subject Matter Expert
+    organization: DataAnnotation
+    start: 2026-06
+    end: present
+    facts:
+      - Contributed expert feedback on coding and software engineering tasks to reinforcement learning
+        from human feedback (RLHF) datasets for frontier AI labs.
+      - Evaluated coding-agent behavior in reinforcement learning environments.
+  - title: Undergraduate Research Assistant
+    organization: Vision Research Lab, University of Calgary
+    start: 2025-05
+    end: 2025-08
+    facts:
+      - Trained local image segmentation models in PyTorch on MS COCO data.
+      - Optimized and parallelized image processing pipelines, reducing video processing latency by 15×,
+        from 30 minutes to 2 minutes.
+      - Used S3, DynamoDB, and LanceDB for data storage, vector embeddings, and semantic search.
+      - Dockerized microservices and built serverless web apps on AWS Lambda.
+projects:
+  - title: Cambridge Battlecode
+    kind: competition
+    season: Autumn
+    year: 2026
+    team: Pantheon
+    results:
+      - place: 1
+        teams: 831
+        scope: the Grand Finals
+    facts:
+      - Collaborated with Alex Thummalapalli on the bot and its evaluation.
+      - Added sequential probability ratio tests (SPRT) to stop bot comparisons early when the evidence
+        favored or ruled out a change.
+      - Parallelized compilation after identifying it as the bottleneck in the C++ game engine's test
+        workflow.
+    team_facts:
+      - ran more than 1 million games per hour with an optimized runner on a 96-core AWS VM, testing primarily
+        on custom-generated maps to limit overfitting.
+      - tested nearly every merged change over at least 20,000 games and required a statistically significant
+        win-rate gain for performance changes.
+      - used additional AI agents to review changes for correctness.
+      - built an AlphaStar-style league that sampled opponents more often when our main bot had a low
+        recent win rate against them.
+      - used Optuna to tune exploiter bots against the current main bot and kept variants that passed
+        confirmation matches as fixed opponents for later rounds.
+      - tested specialized bot variants against individual tournament opponents, including Fish and Mite.
+      - fit champion draft and emblem models to map features such as camp and cluster counts, map size,
+        and walkability.
+      - randomized local drafts early to test every champion, then used a fixed draft before switching
+        to a learned model that selected every champion under some conditions.
+      - used simultaneous perturbation stochastic approximation (SPSA) to tune heuristic constants.
+      - evaluated legal moves with forward simulation to estimate risk and guide team fights.
+      - routed gems to Prism and used turn priority to set up consecutive Prism turns.
+      - maintained a YAML reference of engine behavior for AI agents, updating it with results of engine
+        probes. The reference used 34% fewer tokens and we reported 32% more information compared with
+        the organizer's LLM rules.
+      - reused low-order bits of turn priority to communicate information to nearby allies.
+    links:
+      - label: Winning bot and result
+        url: https://github.com/AlexT101/cambc-autumn
+      - label: Playable RPG postmortem
+        url: https://cambc.alext.app/
+      - label: League implementation
+        url: https://github.com/AlexT101/cambc-autumn/blob/main/tools/tune/league.py
+      - label: A/B testing tools
+        url: https://github.com/AlexT101/cambc-autumn/blob/main/tools/ab.py
+      - label: Engine rules reference
+        url: https://github.com/AlexT101/cambc-autumn/blob/main/cambc-rules.yaml
+  - title: Florent Code League
+    kind: competition
+    year: 2026
+    team: Pantheon
+    results:
+      - place: 2
+        teams: 130
+        top_percent: 1.5
+        scope: overall
+      - place: 1
+        scope: the international division
+    facts:
+      - Built an autonomous strategy bot for a Battlecode-style competition.
+      - Represented the board with integer bitmasks and inferred map symmetry.
+      - Used multi-source BFS, Voronoi searches, and threat-aware routing to divide territory and route
+        around enemy defenses.
+      - Reduced bot-versus-building combat decisions to precomputed lookup tables.
+    links:
+      - label: Official competition overview
+        url: https://code.florent.vc/
+  - title: Orbit Wars (Kaggle)
+    kind: competition
+    year: 2026
+    results:
+      - place: 74
+        teams: 4729
+        top_percent: 1.6
+    facts:
+      - Used heuristic-guided decoupled UCT for the competition agent.
+      - Trained a position-scoring model on thousands of ranked ladder games, weighted by recency and
+        opponent strength.
+      - Trained a second model to imitate top-ranked players.
+    links:
+      - label: Kaggle leaderboard
+        url: https://www.kaggle.com/competitions/orbit-wars/leaderboard
+  - title: Marble (Self-Improving AI Agent Harness)
+    kind: independent
+    year: 2026
+    facts:
+      - Designed an always-on AI agent orchestrator in TypeScript and Node.js, inspired by OpenClaw, that
+        takes tasks over Discord and delegates them to Claude Code, Codex, and Gemini CLI workers.
+      - Directed a self-improvement loop in which agents edit the harness in isolated git worktrees and
+        changes are rebased, tested, merged, and loaded by restart, landing more than 40 changes to its
+        own codebase.
+      - Designed recovery for long-running agents with provider failover on rate limits, a /proc-based
+        stall watchdog, and a SQLite wake queue that resumes work after restarts.
+      - Added tiered long-term memory and a token-authenticated tool bridge with an explicit allowlist
+        that gives agents email, memory, and scheduling tools.
+  - title: Reinforcement Learning Agents
+    kind: independent
+    facts:
+      - Implemented PPO, SAC, VPG, and DQN with variants in Gymnasium environments.
+      - Tracked training runs with Weights & Biases.
+      - Reproduced Atari paper experiments and reinforcement learning exercises.
+      - Added inference-time UCT search.
+  - title: Oarena
+    kind: independent
+    year: 2026
+    facts:
+      - Built a Python arena for testing game bots locally, with a 2D replay viewer and a web dashboard
+        for ladder ratings and map browsing.
+      - Implemented rating-based opponent selection and paired rematches on the same map with sides swapped
+        to control for turn-order bias.
+      - Used TrueSkill to track bot ratings and rating uncertainty.
+    links:
+      - label: Arena source and screenshots
+        url: https://github.com/frkns/oarena
+      - label: Matchmaking implementation
+        url: https://github.com/frkns/oarena/blob/77b7becae5beced200faa5d952f6e74e38c7ef3e/src/oarena/matchmaking.py
+  - title: Campus Finder (University of Calgary 3D Map)
+    season: Dec
+    year: 2026
+    facts:
+      - Built a realistic 3D campus explorer for the University of Calgary.
+    links:
+      - label: Campus Finder
+        url: https://campusfinder.thomastien123.workers.dev/
+  - title: Raytracer
+    kind: independent
+    facts:
+      - Built a recursive CPU ray tracer with point lighting, reflection, refraction, and diffuse shading.
+achievements:
+  - title: Cambridge Battlecode
+    season: Easter
+    year: 2026
+    team: something else
+    results:
+      - place: 2
+        teams: 587
+        top_percent: 0.4
+        scope: the Grand Finals
+    facts:
+      - Competed in the University of Cambridge’s Easter 2026 AI programming competition.
+      - Developed pathfinding, vehicle routing, and combat heuristics under strict time limits, iterating
+        as the game balance changed.
+      - Used Jinja templates and macros to propagate constants and inline functions.
+    links:
+      - label: Organizer's finals recap
+        url: https://www.linkedin.com/posts/james-leung-dev_5864605-games-played-587-teams-1518-activity-7462172589520662528-SfO5
+      - label: Team recap
+        url: https://www.linkedin.com/posts/kenny-chau-13a3a6333_am-pleased-to-report-that-my-team-got-2nd-activity-7459677654255050752-ETTk
+  - title: Florent Code League
+    year: 2026
+    results:
+      - place: 1
+        scope: International
+  - title: ICPC Rocky Mountain Regional
+    year: 2026
+    results:
+      - place: 9
+        scope: overall
+    facts:
+      - Received the Best New Team Award.
+  - title: MIT Battlecode
+    year: 2026
+    results:
+      - place: 5
+        teams: 40
+        top_percent: 12.5
+        scope: the International Qualifier Tournament
+  - title: Calgary CCPC
+    year: 2026
+    results:
+      - place: 4
+  - title: Alberta ACPC
+    year: 2025
+    results:
+      - place: 4
+  - title: Alberta ACPC
+    year: 2024
+    results:
+      - place: 2
+        scope: the novice division
+skills:
+  languages:
+    - Python
+    - Rust
+    - C
+    - C++
+    - Java
+    - SQL
+    - Lean 4
+  libraries:
+    - NumPy
+    - Pandas
+    - PyTorch
+  ai:
+    - Agentic AI
+    - AI agent orchestration
+    - Coding-agent evaluation
+  tools:
+    - Docker
+    - Git
+    - Weights & Biases
+    - AWS
+    - Jupyter
+    - Unix
+    - Vim
+    - VS Code
+    - LaTeX
