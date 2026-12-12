@@ -26,7 +26,7 @@ experience:
     end: 2025-08
     facts:
       - Trained local image segmentation models in PyTorch on MS COCO data.
-      - Optimized and parallelized image processing pipelines, reducing video processing latency by 15×,
+      - Optimized and parallelized image processing pipelines, reducing video processing latency by 15x,
         from 30 minutes to 2 minutes.
       - Used S3, DynamoDB, and LanceDB for data storage, vector embeddings, and semantic search.
       - Dockerized microservices and built serverless web apps on AWS Lambda.
@@ -171,7 +171,7 @@ achievements:
         top_percent: 0.4
         scope: the Grand Finals
     facts:
-      - Competed in the University of Cambridge’s Easter 2026 AI programming competition.
+      - Competed in the University of Cambridge's Easter 2026 AI programming competition.
       - Developed pathfinding, vehicle routing, and combat heuristics under strict time limits, iterating
         as the game balance changed.
       - Used Jinja templates and macros to propagate constants and inline functions.
